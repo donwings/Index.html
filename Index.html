@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Commissioning Countdown</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      text-align: center;
+      margin-top: 60px;
+      background: linear-gradient(to right, #003366, #006699);
+      color: #000000;
+    }
+    h1 {
+      font-size: 36px;
+      color: #ffcc00;
+      text-shadow: 2px 2px 5px #000000;
+    }
+    #countdown {
+      font-size: 28px;
+      font-weight: bold;
+      margin-top: 30px;
+      padding: 20px;
+      border: 3px solid #ffffff;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.8);
+      display: inline-block;
+      box-shadow: 0px 0px 15px #000000;
+      text-align: left;
+    }
+    .label {
+      color: #000000;
+    }
+    .digit {
+      color: #ff0000;
+    }
+    .progress-container {
+      width: 70%;
+      background-color: #ddd;
+      border-radius: 20px;
+      margin: 40px auto;
+      box-shadow: inset 0px 0px 10px #000000;
+    }
+    .progress-bar {
+      height: 30px;
+      border-radius: 20px;
+      background: linear-gradient(to right, #00ff99, #009966);
+      width: 0%;
+      text-align: center;
+      line-height: 30px;
+      color: #003366;
+      font-weight: bold;
+      transition: width 1s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <h1>Countdown to Commissioning Day</h1>
+  <div id="countdown"></div>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar">0%</div>
+  </div>
+
+  <script>
+    const startDate = new Date("March 9, 2026 00:00:00"); // starting point today
+    const commissioningDate = new Date("October 2, 2026 00:00:00");
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = commissioningDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML =
+          "<span class='digit'>🎉</span> Today is your commissioning day! Congratulations, Inspector!";
+        document.getElementById("progressBar").style.width = "100%";
+        document.getElementById("progressBar").textContent = "100%";
+        return;
+      }
+
+      // Calculate time units
+      const seconds = Math.floor(diff / 1000);
+      const minutes = Math.floor(seconds / 60);
+      const hours = Math.floor(minutes / 60);
+      const days = Math.floor(hours / 24);
+      const weeks = Math.floor(days / 7);
+      const months = Math.floor(days / 30); // Approximate months
+
+      // Remaining values
+      const remWeeks = weeks % 4;
+      const remDays = days % 7;
+      const remHours = hours % 24;
+      const remMinutes = minutes % 60;
+      const remSeconds = seconds % 60;
+
+      // Display vertically
+      document.getElementById("countdown").innerHTML =
+        "<div><span class='digit'>" + months + "</span> <span class='label'>months</span></div>" +
+        "<div><span class='digit'>" + weeks + "</span> <span class='label'>weeks</span></div>" +
+        "<div><span class='digit'>" + remDays + "</span> <span class='label'>days</span></div>" +
+        "<div><span class='digit'>" + remHours + "</span> <span class='label'>hours</span></div>" +
+        "<div><span class='digit'>" + remMinutes + "</span> <span class='label'>minutes</span></div>" +
+        "<div><span class='digit'>" + remSeconds + "</span> <span class='label'>seconds</span></div>";
+
+      // Progress bar calculation
+      const totalDuration = commissioningDate - startDate;
+      const elapsed = now - startDate;
+      const progressPercent = Math.min((elapsed / totalDuration) * 100, 100);
+
+      const progressBar = document.getElementById("progressBar");
+      progressBar.style.width = progressPercent.toFixed(2) + "%";
+      progressBar.textContent = progressPercent.toFixed(2) + "%";
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
